@@ -5,4 +5,5 @@ __pycache__/
 data/*.db
 uploads/
 .pytest_cache/
-
+*.log
+evaluation-results.json

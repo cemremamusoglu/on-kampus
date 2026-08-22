@@ -1,3 +1,2 @@
 -r requirements.txt
-foundry-local-sdk>=0.6.0
-
+foundry-local-sdk==1.2.4

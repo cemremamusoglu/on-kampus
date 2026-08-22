@@ -3,69 +3,101 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Üniversite kaynaklarına dayalı öğrenci işleri asistanı" />
-    <title>On Kampüs — Öğrenci Asistanı</title>
+    <meta name="description" content="İKÜ'nün resmî kaynaklarıyla çalışan kampüs bilgi asistanı" />
+    <meta name="theme-color" content="#fcf9f8" />
+    <title>On Kampüs — Kampüs Bilgi Asistanı</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/static/styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Anybody:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/static/styles.css?v=final-polish-20260821" />
   </head>
   <body>
     <div class="app-shell">
       <header class="topbar">
         <a class="brand" href="#" aria-label="On Kampüs ana sayfa">
-          <span class="brand-mark">ON</span>
-          <span><b>On Kampüs</b><small>İKÜ öğrenci asistanı</small></span>
+          <span class="brand-mark" aria-hidden="true">ON</span>
+          <span class="brand-copy"><b>On Kampüs</b><small>Kampüs bilgi asistanı</small></span>
         </a>
         <div class="top-actions">
           <span id="modeBadge" class="status"><i></i> Kaynaklar hazır</span>
-          <button id="adminButton" class="ghost-button">Yönetici girişi</button>
+          <button id="adminButton" class="ghost-button"><span class="button-icon" aria-hidden="true">⌁</span> Yönetici</button>
         </div>
       </header>
 
       <main id="studentView" class="student-layout">
         <section class="intro-panel">
-          <span class="eyebrow">ÖĞRENCİ İŞLERİ, DAHA ANLAŞILIR</span>
-          <h1>Kampüste aklına takılanı <em>kaynağından</em> öğren.</h1>
-          <p>İstanbul Kültür Üniversitesi akademik takviminden ÇAP ve yandal koşullarına kadar sorunu yaz. On Kampüs yalnızca resmî İKÜ kaynaklarında bulduğu bilgiyle cevap verir.</p>
-          <div class="trust-list">
-            <span>✓ Kaynak gösterir</span><span>✓ Bilgi uydurmaz</span><span>✓ Yerel çalışabilir</span>
+          <div class="hero-coordinate" aria-hidden="true"><span>ON / KAMPÜS</span><b>26—27</b></div>
+          <span class="eyebrow"><i></i> KAMPÜSÜN İÇİNDEN</span>
+          <h1>Kampüsün kısa yolu, <em>tek soruyla.</em></h1>
+          <p class="hero-copy">Kayıt, ders, sınav, belge, burs ya da mezuniyet… Aradığını uzun sayfalarda kaybetme. Sorunu yaz; On Kampüs resmî bilgiler arasından senin için bulsun.</p>
+
+          <div class="campus-route" aria-label="On Kampüs çalışma akışı">
+            <span><i>01</i><b>Sorunu yaz</b></span>
+            <span><i>02</i><b>Kaynağı bul</b></span>
+            <span><i>03</i><b>Yolunu çiz</b></span>
           </div>
-          <div class="demo-note"><b>Güncellik notu</b><br />Başlangıç verileri İKÜ'nün resmî sayfalarından derlenmiştir. Kritik bir işlemden önce bağlantılı resmî kaynağın son sürümünü kontrol et.</div>
+
+          <div class="topic-grid" aria-label="Sorulabilecek konu örnekleri">
+            <button class="topic-card" type="button" data-topic="records"><span aria-hidden="true">01</span><div><b>Belge ve kayıt</b><small>Kayıt, kimlik ve belge işlemleri</small></div></button>
+            <button class="topic-card" type="button" data-topic="courses"><span aria-hidden="true">02</span><div><b>Ders ve sınav</b><small>Ders seçimi, sınav ve itirazlar</small></div></button>
+            <button class="topic-card" type="button" data-topic="finance"><span aria-hidden="true">03</span><div><b>Harç ve burs</b><small>Ödeme, iade ve burs süreçleri</small></div></button>
+            <button class="topic-card" type="button" data-topic="graduation"><span aria-hidden="true">04</span><div><b>Geçiş ve mezuniyet</b><small>Yatay geçiş, diploma ve mezuniyet</small></div></button>
+            <button class="topic-card" type="button" data-topic="erasmus"><span aria-hidden="true">05</span><div><b>Erasmus ve değişim</b><small>Başvuru, seçim, hibe ve hareketlilik süreci</small></div></button>
+            <button class="topic-card" type="button" data-topic="yandal"><span aria-hidden="true">06</span><div><b>ÇAP ve yandal</b><small>Koşullar, başvuru ve program farkları</small></div></button>
+          </div>
+
         </section>
 
         <section class="chat-card" aria-label="On Kampüs sohbeti">
+          <header class="chat-header">
+            <div class="assistant-profile">
+              <span class="avatar avatar-large">ON</span>
+              <span><b>On Kampüs Masası</b><small><i></i> Şu an açık <em>· MASA 01</em></small></span>
+            </div>
+            <button id="newChatButton" class="new-chat-button" type="button" aria-label="Yeni sohbet başlat" title="Yeni sohbet">↻ <span>Yeni sohbet</span></button>
+          </header>
+
           <div id="messages" class="messages" aria-live="polite">
-            <article class="message assistant-message">
+            <article class="message assistant-message welcome-message">
               <div class="avatar">ON</div>
               <div class="bubble">
                 <span class="message-label">On Kampüs</span>
-                <p>Merhaba! İKÜ'deki akademik süreçlerle ilgili ne öğrenmek istersin?</p>
+                <p>Selam! Aradığın kampüs bilgisini birlikte bulalım.</p>
+                <p class="welcome-hint">Bir başlık seç ya da aklındakini doğrudan yaz.</p>
                 <div class="suggestions">
-                  <button>2026 güz ÇAP başvurusu ne zaman?</button>
-                  <button>Ders kayıtları ne zaman?</button>
-                  <button>Öğrenci belgesini nasıl alırım?</button>
+                  <button data-question="Yeni dönem kayıtları ne zaman ve nasıl yapılır?"><span>↳</span><b>Dönem kaydı</b><small>Kayıt tarihleri ve işlem adımları</small></button>
+                  <button data-question="Öğrenci belgesi, transkript veya mezuniyet belgesi nasıl talep edilir?"><span>□</span><b>Belge talebi</b><small>Öğrenci belgesi ve transkript</small></button>
+                  <button data-question="Erasmus süreci hakkında bilgi almak istiyorum."><span>✦</span><b>Erasmus süreci</b><small>Başvuru, seçim ve hareketlilik</small></button>
+                  <button data-question="Yandal programı hakkında bilgi almak istiyorum."><span>＋</span><b>Yandal programı</b><small>Koşullar, sertifika ve başvuru</small></button>
                 </div>
+                <button class="topic-launcher" type="button" data-topic="all">
+                  <span class="topic-launcher-count"><b>24</b><small>başlık</small></span>
+                  <span class="topic-launcher-copy"><small>NE SORABİLİRSİN?</small><b>Kampüs soru rehberini aç</b></span>
+                  <span class="topic-launcher-arrow" aria-hidden="true">↗</span>
+                </button>
               </div>
             </article>
           </div>
-          <form id="chatForm" class="composer">
-            <textarea id="question" rows="1" maxlength="800" placeholder="Sorunu buraya yaz…" aria-label="Sorun" required></textarea>
-            <button type="submit" aria-label="Gönder"><span>Gönder</span> →</button>
-          </form>
-          <p class="disclaimer">On Kampüs hata yapabilir. Kritik işlemlerde resmi belgeyi kontrol et.</p>
+
+          <div class="composer-wrap">
+            <form id="chatForm" class="composer">
+              <textarea id="question" rows="1" maxlength="800" placeholder="Kampüsle ilgili sorun nedir?" aria-label="Sorun" required></textarea>
+              <button id="sendButton" type="submit" aria-label="Soruyu gönder"><span>Gönder</span><b aria-hidden="true">↑</b></button>
+            </form>
+            <p class="disclaimer"><span>Enter</span> ile gönder · Kritik bilgileri resmî kaynaktan doğrula.</p>
+          </div>
         </section>
       </main>
 
       <main id="adminView" class="admin-view hidden">
         <div class="admin-heading">
-          <div><span class="eyebrow">YÖNETİCİ ALANI</span><h2>Bilgi kaynakları</h2><p>Öğrencinin gördüğü cevapları besleyen belgeleri buradan yönet.</p></div>
+          <div><span class="eyebrow"><i></i> YÖNETİCİ ALANI</span><h2>Bilgi kaynakları</h2><p>Asistanın yanıtlarını besleyen resmî belgeleri ve içerikleri buradan yönet.</p></div>
           <button id="backButton" class="ghost-button">← Asistana dön</button>
         </div>
         <div id="stats" class="stats"></div>
         <div class="admin-grid">
           <section class="panel upload-panel">
-            <h3>Yeni belge ekle</h3>
+            <h3>Yeni kaynak ekle</h3>
             <p>PDF, DOCX, TXT veya MD — en fazla 8 MB</p>
             <form id="uploadForm">
               <label class="dropzone"><input id="file" type="file" accept=".pdf,.docx,.txt,.md" required /><span class="upload-icon">↑</span><b>Belge seç</b><small>veya buraya sürükle</small></label>
@@ -76,7 +108,14 @@
             </form>
           </section>
           <section class="panel source-panel">
-            <div class="panel-title"><div><h3>Mevcut kaynaklar</h3><p id="sourceCount">Yükleniyor…</p></div></div>
+            <div class="panel-title">
+              <div><h3>Mevcut kaynaklar</h3><p id="sourceCount">Yükleniyor…</p></div>
+              <div class="source-actions">
+                <button id="indexEmbeddingsButton" class="sync-button index-button" type="button"><span aria-hidden="true">◇</span> Vektör indeksi</button>
+                <button id="syncSourcesButton" class="sync-button" type="button"><span aria-hidden="true">↻</span> İKÜ kaynaklarını eşitle</button>
+              </div>
+            </div>
+            <p id="syncStatus" class="sync-status">İKÜ’nün herkese açık resmî sayfaları ve belgeleri yerel bilgi tabanına alınır.</p>
             <div id="sourceList" class="source-list"></div>
           </section>
         </div>
@@ -95,7 +134,65 @@
       </form>
     </dialog>
 
+    <dialog id="topicsDialog" class="topics-dialog">
+      <form method="dialog">
+        <header class="topics-header">
+          <div><span class="eyebrow"><i></i> SORU REHBERİ</span><h2>Hangi konuda yardım arıyorsun?</h2><p>Bir soruya dokun; On Kampüs resmî kaynaklarda senin için arasın.</p></div>
+          <button class="dialog-close topics-close" value="cancel" aria-label="Konu rehberini kapat">×</button>
+        </header>
+        <div class="topics-body">
+          <section class="topic-group" data-topic-section="records">
+            <div class="topic-group-title"><span>📄</span><div><h3>Belge ve Kayıt İşlemleri</h3><small>5 örnek soru</small></div></div>
+            <button type="button" class="topic-question" data-question="Yeni dönem kayıtları ne zaman ve nasıl yapılır?"><b>Kayıt</b><span>Yeni dönem kayıtları ne zaman ve nasıl yapılır?</span><i>→</i></button>
+            <button type="button" class="topic-question" data-question="Haklı ve geçerli nedenlerle kaydımı nasıl dondurabilirim?"><b>Dondurma</b><span>Haklı ve geçerli nedenlerle kaydımı nasıl dondurabilirim?</span><i>→</i></button>
+            <button type="button" class="topic-question" data-question="Üniversiteden kaydımı sildirmek için hangi belgeler gerekiyor?"><b>Sildirme</b><span>Üniversiteden kaydımı sildirmek için hangi belgeler gerekiyor?</span><i>→</i></button>
+            <button type="button" class="topic-question" data-question="Öğrenci belgesi, transkript veya mezuniyet belgesi nasıl talep edilir?"><b>Belgeler</b><span>Öğrenci belgesi, transkript veya mezuniyet belgesi nasıl talep edilir?</span><i>→</i></button>
+            <button type="button" class="topic-question" data-question="Kaybolan öğrenci kimlik kartımı yenilemek için ne yapmalıyım?"><b>Kimlik</b><span>Kaybolan öğrenci kimlik kartımı yenilemek için ne yapmalıyım?</span><i>→</i></button>
+          </section>
+
+          <section class="topic-group" data-topic-section="courses">
+            <div class="topic-group-title"><span>📚</span><div><h3>Ders ve Sınav Süreçleri</h3><small>5 örnek soru</small></div></div>
+            <button type="button" class="topic-question" data-question="Muafiyet ve intibak işlemleri için son başvuru tarihi nedir?"><b>Muafiyet</b><span>Muafiyet ve intibak işlemleri için son başvuru tarihi nedir?</span><i>→</i></button>
+            <button type="button" class="topic-question" data-question="Haftalık ders programında iki zorunlu dersim çakışıyor, ne yapmalıyım?"><b>Çakışma</b><span>İki zorunlu dersim çakışıyor, ne yapmalıyım?</span><i>→</i></button>
+            <button type="button" class="topic-question" data-question="Ders ekleme ve bırakma günleri ne zaman?"><b>Ekle / Sil</b><span>Ders ekleme ve bırakma günleri ne zaman?</span><i>→</i></button>
+            <button type="button" class="topic-question" data-question="Mazeret sınavı başvuru şartları ve teslim tarihleri nelerdir?"><b>Sınav</b><span>Mazeret sınavı şartları ve teslim tarihleri nelerdir?</span><i>→</i></button>
+            <button type="button" class="topic-question" data-question="Maddi hata veya nota itiraz dilekçesi nereye ve nasıl verilir?"><b>Notlar</b><span>Nota itiraz dilekçesi nereye ve nasıl verilir?</span><i>→</i></button>
+          </section>
+
+          <section class="topic-group" data-topic-section="finance">
+            <div class="topic-group-title"><span>💰</span><div><h3>Harç ve Burs İşlemleri</h3><small>3 örnek soru</small></div></div>
+            <button type="button" class="topic-question" data-question="Dönemlik harç ücretimi hangi bankaya, hangi tarihe kadar yatırmalıyım?"><b>Katkı Payı</b><span>Ücreti hangi bankaya, hangi tarihe kadar yatırmalıyım?</span><i>→</i></button>
+            <button type="button" class="topic-question" data-question="Fazla veya yanlış yatırılan harç ücretinin iadesini nasıl alırım?"><b>İade</b><span>Fazla veya yanlış yatırılan ücretin iadesini nasıl alırım?</span><i>→</i></button>
+            <button type="button" class="topic-question" data-question="Üniversitenin sağladığı başarı veya yemek burslarına nasıl başvurulur?"><b>Burs</b><span>Başarı veya yemek burslarına nasıl başvurulur?</span><i>→</i></button>
+          </section>
+
+          <section class="topic-group" data-topic-section="graduation">
+            <div class="topic-group-title"><span>🎓</span><div><h3>Yatay Geçiş ve Mezuniyet</h3><small>3 örnek soru</small></div></div>
+            <button type="button" class="topic-question" data-question="Kurumlar arası veya kurum içi yatay geçiş şartları ve kontenjanları nelerdir?"><b>Geçiş</b><span>Yatay geçiş şartları ve kontenjanları nelerdir?</span><i>→</i></button>
+            <button type="button" class="topic-question" data-question="Mezuniyet aşamasına geldim, ilişik kesme işlemlerini nasıl başlatırım?"><b>Mezuniyet</b><span>İlişik kesme işlemlerini nasıl başlatırım?</span><i>→</i></button>
+            <button type="button" class="topic-question" data-question="Mezun olduktan sonra diplomam ne kadar sürede hazırlanır?"><b>Diploma</b><span>Diplomam ne kadar sürede hazırlanır?</span><i>→</i></button>
+          </section>
+
+          <section class="topic-group" data-topic-section="erasmus">
+            <div class="topic-group-title"><span>✈️</span><div><h3>Erasmus ve Değişim Programları</h3><small>4 örnek soru</small></div></div>
+            <button type="button" class="topic-question" data-question="Erasmus süreci hakkında bilgi almak istiyorum."><b>Genel Süreç</b><span>Başvurudan dönüş işlemlerine kadar süreç nasıl ilerliyor?</span><i>→</i></button>
+            <button type="button" class="topic-question" data-question="Erasmus başvurusu için not ortalaması ve yabancı dil puanı kaç olmalı?"><b>Koşullar</b><span>Not ortalaması ve yabancı dil puanı kaç olmalı?</span><i>→</i></button>
+            <button type="button" class="topic-question" data-question="2026-2027 Erasmus başvuruları ne zaman ve nereden yapılır?"><b>Başvuru</b><span>Başvuru tarihleri ve kullanılan portal nedir?</span><i>→</i></button>
+            <button type="button" class="topic-question" data-question="Erasmus'a seçildikten sonra hangi belgeleri hazırlamam gerekir?"><b>Belgeler</b><span>Seçim sonrası hangi belgeler ve işlemler gerekiyor?</span><i>→</i></button>
+          </section>
+
+          <section class="topic-group" data-topic-section="yandal">
+            <div class="topic-group-title"><span>➕</span><div><h3>ÇAP ve Yandal Programları</h3><small>4 örnek soru</small></div></div>
+            <button type="button" class="topic-question" data-question="Yandal programı hakkında bilgi almak istiyorum."><b>Yandal Nedir?</b><span>Yandal nasıl işler ve tamamlandığında ne verilir?</span><i>→</i></button>
+            <button type="button" class="topic-question" data-question="Yandal için not ortalaması kaç olmalı?"><b>Ortalama</b><span>Yandal başvurusu için gereken ortalama nedir?</span><i>→</i></button>
+            <button type="button" class="topic-question" data-question="Yandala en erken ve en geç ne zaman başvurabilirim?"><b>Başvuru</b><span>Hangi sınıf aralığında başvuru yapılabilir?</span><i>→</i></button>
+            <button type="button" class="topic-question" data-question="ÇAP ile yandal arasındaki fark nedir?"><b>Program Farkı</b><span>Diploma, sertifika ve kapsam farkları nelerdir?</span><i>→</i></button>
+          </section>
+        </div>
+      </form>
+    </dialog>
+
     <div id="toast" class="toast hidden" role="status"></div>
-    <script src="/static/app.js" defer></script>
+    <script src="/static/app.js?v=final-polish-20260821" defer></script>
   </body>
 </html>

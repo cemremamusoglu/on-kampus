@@ -12,7 +12,7 @@ from pydantic import BaseModel, Field
 from dotenv import load_dotenv
 
 import db
-from rag import FoundryLocalProvider, answer_question
+from rag import FoundryLocalProvider, answer_question, detect_intent
 
 ROOT = Path(__file__).resolve().parent
 load_dotenv(ROOT / ".env")
@@ -40,6 +40,16 @@ class SourceRequest(BaseModel):
     effective_date: str | None = Field(default=None, max_length=30)
 
 
+class OfficialSyncRequest(BaseModel):
+    max_pages: int = Field(default=2500, ge=1, le=3000)
+    include_english: bool = False
+
+
+class EmbeddingIndexRequest(BaseModel):
+    max_sources: int = Field(default=24, ge=1, le=300)
+    force_all_active: bool = False
+
+
 def require_admin(x_admin_key: str = Header(default="")) -> None:
     expected = os.getenv("ON_KAMPUS_ADMIN_KEY", "on-kampus-demo")
     if not hmac.compare_digest(x_admin_key, expected):
@@ -53,28 +63,61 @@ def startup() -> None:
 
 @app.get("/api/health")
 def health():
+    foundry = provider.status()
     return {
         "status": "ok",
         "ai_mode": "foundry-local" if provider.enabled else "demo",
         "message": "On Kampüs hazır.",
+        "foundry": foundry,
+        "embedding_index": db.embedding_stats(foundry["embedding_model"]),
     }
 
 
 @app.post("/api/chat")
 def chat(payload: ChatRequest):
-    result = answer_question(payload.question.strip(), db.list_sources(active_only=True), provider)
+    question = payload.question.strip()
+    result = answer_question(
+        question,
+        db.search_sources(question, limit=48, intent=detect_intent(question)),
+        provider,
+    )
     db.log_question(payload.question.strip(), result["answer"], [s["id"] for s in result["sources"]], result["mode"])
     return result
 
 
 @app.get("/api/admin/overview", dependencies=[Depends(require_admin)])
 def admin_overview():
-    return {"stats": db.stats(), "sources": db.list_sources()}
+    return {"stats": db.stats(), "sources": db.list_sources(limit=300)}
 
 
 @app.post("/api/admin/sources", dependencies=[Depends(require_admin)])
 def create_source(payload: SourceRequest):
     return db.add_source(**payload.model_dump())
+
+
+@app.post("/api/admin/sync-official", dependencies=[Depends(require_admin)])
+def sync_official(payload: OfficialSyncRequest):
+    from iku_sources import sync_official_sources
+
+    return sync_official_sources(
+        max_pages=payload.max_pages,
+        include_english=payload.include_english,
+    )
+
+
+@app.post("/api/admin/reindex-embeddings", dependencies=[Depends(require_admin)])
+def reindex_embeddings(payload: EmbeddingIndexRequest):
+    if not provider.enabled:
+        raise HTTPException(status_code=503, detail="Foundry Local .env içinde etkin değil.")
+    sources = db.list_sources(active_only=True)
+    limit = None if payload.force_all_active else payload.max_sources
+    if limit:
+        sources = sources[:limit]
+    try:
+        return provider.index_sources(sources, limit=limit, strict=False)
+    except Exception as error:
+        provider.last_error = str(error)
+        raise HTTPException(status_code=503, detail=f"Embedding indeksi oluşturulamadı: {error}") from error
 
 
 def extract_text(filename: str, raw: bytes) -> str:

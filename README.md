@@ -64,23 +64,35 @@ uvicorn app:app --reload
 
 Tarayıcıdan `http://127.0.0.1:8000` adresini açın. Ortam değişkeni verilmezse yalnızca yerel sunum için yönetici anahtarı `on-kampus-demo` olur. Gerçek kullanımda mutlaka değiştirin.
 
-## Foundry Local modu
+## Foundry Local modu — tam yerel RAG
 
-Microsoft Foundry Local, modelleri cihaz üzerinde çalıştırır. İlk çalıştırmada modeller indirileceği için internet ve en az 8 GB RAM gerekir.
+Varsayılan sohbet modeli **Phi-3.5 Mini**, embedding modeli **Qwen3 Embedding 0.6B**'dir. Model çıkarımı, belge parçalama, vektör arama ve cevap üretimi cihazda gerçekleşir. İnternet yalnızca ilk model indirmesi ve yönetici panelindeki isteğe bağlı resmî kaynak eşitlemesi için gerekir.
 
-```bash
+Windows'ta Foundry Local çalışma zamanını ve Python SDK'sını kurun:
+
+```powershell
+winget install --id Microsoft.FoundryLocal --exact
 pip install -r requirements-foundry.txt
+Copy-Item .env.example .env
 ```
 
-Sonra aşağıdaki değişkenleri etkinleştirin:
+`.env` içinde şu değerleri kullanın ve yönetici anahtarını değiştirin:
 
-```bash
+```dotenv
 FOUNDRY_LOCAL_ENABLED=1
-FOUNDRY_CHAT_MODEL=qwen2.5-0.5b
+FOUNDRY_CHAT_MODEL=phi-3.5-mini
 FOUNDRY_EMBEDDING_MODEL=qwen3-embedding-0.6b
+FOUNDRY_MAX_ANSWER_TOKENS=96
 ```
 
-Uygulama ilk soruda modelleri indirip yükler. Demo modu ile Foundry modu aynı arayüzü kullanır.
+Projeyle gelen önemli kaynakların vektör indeksini oluşturup uygulamayı başlatın:
+
+```powershell
+python index_embeddings.py --limit 24
+python start.py
+```
+
+İlk komut model dosyalarını bir kez indirir; devamındaki çalıştırmalarda Foundry önbelleği kullanılır. Kaynak metinleri ve embedding vektörleri `data/on_kampus.db` içindeki SQLite tablolarında tutulur. Foundry kullanılamazsa arayüz kapanmaz; açıkça **demo modu** etiketiyle yalnızca kaynak alıntılı yerel arama çalışır.
 
 ## Gerçek kaynak ekleme
 
@@ -103,7 +115,10 @@ Tarih ve koşullar değişebileceğinden işlem öncesinde bağlantılı resmî 
 
 ```bash
 python -m unittest discover -s tests -v
+python evaluate.py
 ```
+
+İlk komut birim ve entegrasyon kontrollerini; ikincisi cevaplanabilir/cevaplanamaz sekiz öğrenci sorusunda doğruluk, kaynak seçimi ve gecikme ölçümünü çalıştırır. Ölçüm sonuçları [EVALUATION.md](EVALUATION.md) dosyasındadır.
 
 ## Mimari
 
@@ -112,8 +127,8 @@ flowchart TD
     A[Öğrenci sorusu] --> B[Metin normalizasyonu]
     B --> C[Kaynak parçalarını getir]
     C --> D{Foundry Local aktif mi?}
-    D -- Evet --> E[Embedding ile yeniden sırala]
-    E --> F[Yerel LLM ile yanıt]
+    D -- Evet --> E[SQLite vektörlerinde kosinüs araması]
+    E --> F[Phi-3.5 Mini ile yerel yanıt]
     D -- Hayır --> G[Kaynak alıntılı demo yanıtı]
     F --> H[Yanıt ve kaynaklar]
     G --> H
@@ -125,6 +140,7 @@ flowchart TD
 - Dosya boyutu 8 MB ile sınırlıdır; uzantılar doğrulanır.
 - Kaynak bağlantıları yalnızca yönetici tarafından eklenmelidir.
 - Kişisel öğrenci verisi bu MVP kapsamında toplanmaz.
+- Model dosyaları ve `.env` Git'e eklenmez; kurulumu yapan kişi bunları kendi cihazında oluşturur.
 - Çok kullanıcılı büyük dağıtım için Foundry Local yerine sunucu odaklı bir model servisi değerlendirilmelidir.
 
 ## Lisans

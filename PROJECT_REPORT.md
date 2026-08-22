@@ -20,8 +20,8 @@ On Kampüs, yalnızca İstanbul Kültür Üniversitesi tarafından yayımlanan v
 - Veri: SQLite
 - Belge okuma: PDF, DOCX, TXT ve MD
 - Yapay zekâ: Microsoft Foundry Local
-- Arama: anahtar kelime tabanlı ilk getirme + Foundry embedding ile semantik yeniden sıralama
-- Model: Qwen embedding ve yerel chat modeli
+- Arama: SQLite FTS ile ilk getirme + kalıcı Foundry embedding vektörlerinde kosinüs benzerliği
+- Modeller: Qwen3 Embedding 0.6B ve Phi-3.5 Mini (tamamı cihaz üzerinde)
 
 ## 5 dakikalık sunum akışı
 
@@ -46,7 +46,7 @@ On Kampüs, yalnızca İstanbul Kültür Üniversitesi tarafından yayımlanan v
 
 ### 3:20–4:15 — Neden Foundry Local?
 
-“Foundry Local modeli ve embedding işlemini cihaz üzerinde çalıştırabiliyor. Bu, üniversite belgelerinin dış servislere gönderilmeden işlenebilmesi açısından önemli. İnternet veya model hazır değilse demo modu çalışmaya devam ediyor.”
+“Foundry Local, Phi-3.5 Mini ve Qwen embedding modellerini cihaz üzerinde çalıştırıyor. Belge parçaları ile vektörleri SQLite'ta kalıyor; soru ve kaynak metinleri dış bir yapay zekâ servisine gönderilmiyor. İnternet veya model hazır değilse arayüz demo etiketiyle çalışmaya devam ediyor.”
 
 ### 4:15–5:00 — Sonuç ve gelecek çalışma
 
@@ -58,6 +58,15 @@ On Kampüs, yalnızca İstanbul Kültür Üniversitesi tarafından yayımlanan v
 - Kaynakta olmayan sorularda uydurma cevap oranını düşük tutma
 - Ortalama ilk yanıt süresini ölçme
 - Öğrenci geri bildiriminde “cevap faydalıydı” oranını takip etme
+
+## Teknik doğrulama
+
+- Foundry Local çalışma zamanı: 0.10.3
+- Foundry Local Python SDK: 1.2.4
+- Kalıcı embedding tablosu: `source_chunks`
+- Otomatik değerlendirme: `python evaluate.py`
+- Birim testleri: `python -m unittest discover -s tests -v`
+- Ölçülen sonuçlar ve cihaz bilgisi: `EVALUATION.md`
 
 ## Sınırlılıklar
 
