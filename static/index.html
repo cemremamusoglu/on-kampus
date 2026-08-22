@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Üniversite kaynaklarına dayalı öğrenci işleri asistanı" />
+    <title>On Kampüs — Öğrenci Asistanı</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="On Kampüs ana sayfa">
+          <span class="brand-mark">ON</span>
+          <span><b>On Kampüs</b><small>İKÜ öğrenci asistanı</small></span>
+        </a>
+        <div class="top-actions">
+          <span id="modeBadge" class="status"><i></i> Kaynaklar hazır</span>
+          <button id="adminButton" class="ghost-button">Yönetici girişi</button>
+        </div>
+      </header>
+
+      <main id="studentView" class="student-layout">
+        <section class="intro-panel">
+          <span class="eyebrow">ÖĞRENCİ İŞLERİ, DAHA ANLAŞILIR</span>
+          <h1>Kampüste aklına takılanı <em>kaynağından</em> öğren.</h1>
+          <p>İstanbul Kültür Üniversitesi akademik takviminden ÇAP ve yandal koşullarına kadar sorunu yaz. On Kampüs yalnızca resmî İKÜ kaynaklarında bulduğu bilgiyle cevap verir.</p>
+          <div class="trust-list">
+            <span>✓ Kaynak gösterir</span><span>✓ Bilgi uydurmaz</span><span>✓ Yerel çalışabilir</span>
+          </div>
+          <div class="demo-note"><b>Güncellik notu</b><br />Başlangıç verileri İKÜ'nün resmî sayfalarından derlenmiştir. Kritik bir işlemden önce bağlantılı resmî kaynağın son sürümünü kontrol et.</div>
+        </section>
+
+        <section class="chat-card" aria-label="On Kampüs sohbeti">
+          <div id="messages" class="messages" aria-live="polite">
+            <article class="message assistant-message">
+              <div class="avatar">ON</div>
+              <div class="bubble">
+                <span class="message-label">On Kampüs</span>
+                <p>Merhaba! İKÜ'deki akademik süreçlerle ilgili ne öğrenmek istersin?</p>
+                <div class="suggestions">
+                  <button>2026 güz ÇAP başvurusu ne zaman?</button>
+                  <button>Ders kayıtları ne zaman?</button>
+                  <button>Öğrenci belgesini nasıl alırım?</button>
+                </div>
+              </div>
+            </article>
+          </div>
+          <form id="chatForm" class="composer">
+            <textarea id="question" rows="1" maxlength="800" placeholder="Sorunu buraya yaz…" aria-label="Sorun" required></textarea>
+            <button type="submit" aria-label="Gönder"><span>Gönder</span> →</button>
+          </form>
+          <p class="disclaimer">On Kampüs hata yapabilir. Kritik işlemlerde resmi belgeyi kontrol et.</p>
+        </section>
+      </main>
+
+      <main id="adminView" class="admin-view hidden">
+        <div class="admin-heading">
+          <div><span class="eyebrow">YÖNETİCİ ALANI</span><h2>Bilgi kaynakları</h2><p>Öğrencinin gördüğü cevapları besleyen belgeleri buradan yönet.</p></div>
+          <button id="backButton" class="ghost-button">← Asistana dön</button>
+        </div>
+        <div id="stats" class="stats"></div>
+        <div class="admin-grid">
+          <section class="panel upload-panel">
+            <h3>Yeni belge ekle</h3>
+            <p>PDF, DOCX, TXT veya MD — en fazla 8 MB</p>
+            <form id="uploadForm">
+              <label class="dropzone"><input id="file" type="file" accept=".pdf,.docx,.txt,.md" required /><span class="upload-icon">↑</span><b>Belge seç</b><small>veya buraya sürükle</small></label>
+              <label>Kategori<input id="category" value="Genel" required /></label>
+              <label>Geçerlilik dönemi<input id="effectiveDate" placeholder="Örn. 2026-2027" /></label>
+              <label>Resmî kaynak bağlantısı<input id="sourceUrl" type="url" placeholder="https://…" /></label>
+              <button class="primary-button" type="submit">Kaynağı ekle</button>
+            </form>
+          </section>
+          <section class="panel source-panel">
+            <div class="panel-title"><div><h3>Mevcut kaynaklar</h3><p id="sourceCount">Yükleniyor…</p></div></div>
+            <div id="sourceList" class="source-list"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <dialog id="adminDialog">
+      <form method="dialog" id="adminLoginForm">
+        <button class="dialog-close" value="cancel" aria-label="Kapat">×</button>
+        <span class="dialog-icon">⌁</span>
+        <h2>Yönetici girişi</h2>
+        <p>Kaynak paneli yalnızca yetkili kullanıcıya açıktır.</p>
+        <label>Yönetici anahtarı<input id="adminKey" type="password" autocomplete="current-password" required /></label>
+        <p id="loginError" class="error hidden">Anahtar geçersiz.</p>
+        <button class="primary-button" value="default">Giriş yap</button>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
