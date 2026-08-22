@@ -2,6 +2,8 @@
 
 On Kampüs, İstanbul Kültür Üniversitesi öğrencilerinin akademik takvim, ÇAP, yandal, kayıt ve belge işlemleri hakkındaki sorularını yalnızca yönetici tarafından yüklenen kaynaklara dayanarak yanıtlayan yerel bir RAG uygulamasıdır.
 
+> **Bağımsız proje:** Bu çalışma bir öğrenci projesidir; İstanbul Kültür Üniversitesi tarafından geliştirilmiş, onaylanmış veya yayımlanmış resmî bir hizmet değildir.
+
 ## Neden RAG?
 
 RAG, “Retrieval-Augmented Generation” ifadesinin kısaltmasıdır. Türkçesi “getirmeyle/zenginleştirilmiş üretim” olarak düşünülebilir:
